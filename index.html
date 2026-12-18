@@ -349,12 +349,12 @@ figcaption{padding-top:6px}
 .rv.rvl{transform:translateY(70px)}.rv.rvl.in{transform:none}
 .lres{display:grid;gap:10px;align-content:start}
 /* racing: result on top, the carousel under it, beside the big photo; together they read as one carousel */
-#v-racing .ptop .sub{max-width:none;height:var(--leadh,60vh);grid-template-rows:auto auto auto 1fr;align-content:stretch;margin-right:calc(var(--pad) * -1)}
-#v-racing .car{height:auto;min-height:120px;margin:18px 0 0}
+#v-racing .ptop .sub{max-width:none;height:var(--leadh,60vh);display:flex;flex-direction:column;margin-right:calc(var(--pad) * -1)}
+#v-racing .car{height:auto;flex:1 1 0;min-height:120px;margin:18px 0 0} /* the strip always fills the space under the results, however many series there are */
 #rlead{position:relative;cursor:zoom-in}
 #rlead .nx{position:absolute;inset:0;opacity:0;transition:opacity .9s ease}
 #rlead .nx.go{opacity:1}
-@media (max-width:760px){#v-racing .ptop .sub{height:auto}#v-racing .car{height:220px}}
+@media (max-width:760px){#v-racing .ptop .sub{height:auto}#v-racing .car{height:220px;flex:none}}
 .rres{display:flex;gap:clamp(18px,3vw,48px);margin:6px 0 4px}
 .rres > div{display:grid;gap:6px}
 .rres b{font-size:clamp(40px,4.2vw,76px);font-weight:500;letter-spacing:-.06em;line-height:.85}
