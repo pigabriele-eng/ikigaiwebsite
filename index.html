@@ -2007,7 +2007,7 @@ body.menu .vc:has(> .view.top){z-index:3}
     function tick(now) {
       // speed is per unit of time, not per frame, so a slow frame never makes the drift slow down
       var f = last ? Math.min(4, (now - last) / 16.667) : 1; last = now;
-      if (!drag && !hover && !reduce && !body.classList.contains('menu') && views.racing.classList.contains('on')) tgt -= 1.52 * f;
+      if (!drag && !hover && !reduce && !body.classList.contains('menu') && views.racing.classList.contains('on')) tgt -= 1.52 * Math.min(1, pitch / 262) * f; // narrower photos (phone) drift slower, so each one stays on screen as long as on a laptop
       off += (tgt - off) * (1 - Math.pow(1 - .085, f));
       var span = n * pitch, gone = -1;
       figs.forEach(function (f, i) { var x = mod(i * pitch + off, span) - pitch; f.style.transform = 'translate3d(' + x + 'px,0,0)'; if (x < -pitch * .5) gone = i; });
