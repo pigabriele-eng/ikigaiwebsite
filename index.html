@@ -513,6 +513,9 @@ body.menu .mhd.hd .c2{transform:none} /* the bar over the menu keeps its logo wh
 #v-gallery .gstage{position:sticky;top:0;height:0;margin-top:-64px;z-index:4;pointer-events:none}
 #v-gallery .ptop{position:absolute;left:var(--pad);top:64px;padding:10px 0 0;display:block;opacity:0;z-index:3} /* the title always sits above the card photo (Safari otherwise paints the photo over it) */
 body.menu:not(.opening) #v-gallery .ptop{opacity:1}
+/* in the menu the gallery card's title and photo ride with the card: no sticky stage (iPhone Safari stops painting a sticky title while its card moves) */
+body.menu #v-gallery .gstage{position:relative}
+#v-gallery .ptop{transform:translateZ(0);-webkit-backface-visibility:hidden;backface-visibility:hidden}
 #v-gallery .lead{position:absolute;margin:0;left:var(--gx,0px);top:var(--gy,0px);width:var(--gw,100px);height:var(--gh,100px);overflow:hidden;opacity:0;clip-path:var(--gp,none);transition:left .95s var(--ease),top .95s var(--ease),width .95s var(--ease),height .95s var(--ease),clip-path .95s var(--ease),opacity .35s}
 body.menu:not(.closing) #v-gallery .lead{clip-path:var(--gr,none)}
 body.menu:not(.closing) #v-gallery.mcard .lead,body.menu #v-gallery.mcard:not(.top) .lead{left:var(--fs);top:var(--ft);width:calc(var(--cardw,100vw) - 2 * var(--fs));height:calc(100vh - var(--ft) - var(--fs));height:calc(100dvh - var(--ft) - var(--fs));opacity:1}
